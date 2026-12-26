@@ -224,17 +224,16 @@
       <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
       <h3 id="authTitle">Sign in with GitHub</h3>
       <p class="modal-desc">
-        Add your GitHub OAuth App <code>CLIENT_ID</code> in <code>app.js</code> for live OAuth, or preview locally.
+        Sign in with your GitHub account. Configure your OAuth App <code>CLIENT_ID</code> in <code>app.js</code> to connect live authentication.
       </p>
       <div class="modal-actions">
         <button id="ghOauthStart" class="button primary full">Continue with GitHub OAuth</button>
-        <button id="demoSignIn" class="button secondary full">Preview Local Profile</button>
       </div>
       <div id="profileBox" class="profile-box hidden">
         <div class="profile-avatar" id="profileAvatar">B</div>
         <div>
-          <div class="profile-name" id="profileName">jabirDx</div>
-          <div class="profile-sub" id="profileSub">Local preview</div>
+          <div class="profile-name" id="profileName"></div>
+          <div class="profile-sub" id="profileSub">Signed in with GitHub</div>
         </div>
         <button id="signOutBtn" class="button secondary sm">Sign Out</button>
       </div>

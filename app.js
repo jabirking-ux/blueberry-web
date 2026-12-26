@@ -152,7 +152,6 @@ const authModal = document.getElementById("authModal");
 const modalClose = document.getElementById("modalClose");
 const modalCloseBg = document.getElementById("modalCloseBg");
 const ghOauthStart = document.getElementById("ghOauthStart");
-const demoSignIn = document.getElementById("demoSignIn");
 const profileBox = document.getElementById("profileBox");
 const profileName = document.getElementById("profileName");
 const profileSub = document.getElementById("profileSub");
@@ -190,13 +189,6 @@ ghOauthStart?.addEventListener("click", () => {
   const state = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
   sessionStorage.setItem("gh_oauth_state", state);
   window.location.href = `https://github.com/login/oauth/authorize?client_id=${encodeURIComponent(GITHUB_CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&scope=read:user&state=${encodeURIComponent(state)}`;
-});
-
-demoSignIn?.addEventListener("click", () => {
-  const user = { name: "jabirDx", note: "Local preview profile (no credentials stored)" };
-  localStorage.setItem("blueberry_user", JSON.stringify(user));
-  renderUser(user);
-  showToast("Signed in locally as jabirDx");
 });
 
 signOutBtn?.addEventListener("click", () => {
