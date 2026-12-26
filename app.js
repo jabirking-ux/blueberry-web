@@ -183,7 +183,7 @@ function renderUser(user) {
 
 ghOauthStart?.addEventListener("click", () => {
   if (!GITHUB_CLIENT_ID) {
-    showToast("Add GITHUB_CLIENT_ID in app.js for live OAuth");
+    showToast("GitHub sign-in isn't configured yet.");
     return;
   }
   const state = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
