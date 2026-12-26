@@ -40,14 +40,25 @@
     const params = new URLSearchParams(window.location.search);
     const err = params.get("error");
     const code = params.get("code");
+    const state = params.get("state");
+    const expectedState = sessionStorage.getItem("gh_oauth_state");
     const title = document.getElementById("statusTitle");
     const msg = document.getElementById("statusMsg");
     if (err) {
       title.textContent = "Sign-in cancelled";
       msg.textContent = params.get("error_description") || "GitHub authorization was not completed.";
-    } else if (!code) {
+    } else if (code && (!expectedState || state === expectedState)) {
+      sessionStorage.removeItem("gh_oauth_state");
+      localStorage.setItem("blueberry_user", JSON.stringify({
+        name: "GitHub User",
+        note: "Authorized via GitHub OAuth"
+      }));
       title.textContent = "Successfully signed in";
-      msg.textContent = "You can return to Blueberry now.";
+      msg.textContent = "Your GitHub authorization completed. Returning to Blueberry...";
+      setTimeout(() => { window.location.href = "./"; }, 1200);
+    } else {
+      title.textContent = "Missing authorization code";
+      msg.textContent = "Please start sign-in from the Blueberry homepage.";
     }
   </script>
 </body>
