@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News — Blueberry</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <div class="left">
+        <a class="brand" href="../">
+          <img class="brand-svg" src="../logo.png" alt="Blueberry" width="26" height="26" />
+          <span>Blueberry</span>
+        </a>
+        <nav class="desktop-nav">
+          <a href="../">Home</a>
+          <a href="../modes/">Modes</a>
+          <a href="./" style="color: var(--text);">News</a>
+        </nav>
+      </div>
+      <div class="social">
+        <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 56px; padding-bottom: 96px;">
+    <h1 style="font-family: ui-serif, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 10px;">News &amp; Updates</h1>
+    <p style="color: var(--secondary-text); margin: 0 0 36px;">Everything that changed recently on Blueberry Network.</p>
+
+    <div class="news-list">
+      <article class="news-item">
+        <time>Dec 26, 2026</time>
+        <div>
+          <h3>Website Redesign, GitHub OAuth &amp; Animated MOTD</h3>
+          <p>Moved the site to GitHub Pages with a clean CutefishOS-inspired layout, live GitHub OAuth sign-in, transparent Blueberry logo, real server IP (<code>lotion-controlling.tun.ply.gg</code>), and thin-glyph animated MOTD borders.</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <time>Dec 26, 2026</time>
+        <div>
+          <h3>Live KitPvP Leaderboards &amp; NuLLBot</h3>
+          <p>Replaced static spawn holograms with live Top 10 Kills &amp; Playtime leaderboards reading directly from <code>stats.yml</code>. Lowered Arena Warden counts by 30% and updated NuLLBot with a 5s delayed 10s ban showing a live 12h countdown.</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <time>Dec 26, 2026</time>
+        <div>
+          <h3>SkyWars &amp; Lucky Block SkyWars Launch</h3>
+          <p>Added separate SkyWars and Lucky Block SkyWars servers using <code>skywarlobby</code>, 12 custom maps in separate files, Soul Well, 10 cages, Hypixel perks, Doom Event, and 40+ Lucky Block outcomes.</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <time>Dec 26, 2026</time>
+        <div>
+          <h3>Performance &amp; 10s Login Grace</h3>
+          <p>Added a 10-second GrimAC Simulation grace on join, disabled unused Nether/End worlds, relaxed Paper's ladder movement check, and tuned G1GC for smoother play.</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <time>Dec 25, 2026</time>
+        <div>
+          <h3>BedWars Grand Map Upgrade</h3>
+          <p>Enhanced all 16 BedWars maps and 6 Lucky Block BedWars maps with Hypixel-style team banners, diamond shrine spires, arches, hanging lanterns, and deep sculpted floating islands.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="../logo.png" alt="" width="22" height="22" />
+          <strong>Blueberry</strong>
+        </div>
+        <p>&copy; 2026 Blueberry Network. Free &amp; open community.</p>
+      </div>
+      <nav class="footer-nav">
+        <div>
+          <h4>Pages</h4>
+          <a href="../">Home</a>
+          <a href="../modes/">Modes</a>
+          <a href="./">News</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const t = localStorage.getItem("blueberry_theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themeBtn")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = cur ? (cur === "dark" ? "light" : "dark") : (dark ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("blueberry_theme", next);
+    });
+  </script>
+</body>
+</html>
