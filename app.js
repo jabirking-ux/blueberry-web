@@ -117,7 +117,9 @@ const mapTabs = document.querySelectorAll(".map-tab");
 const mapChips = document.getElementById("mapChips");
 function renderMaps(key) {
   if (!mapChips || !MAPS[key]) return;
-  mapChips.innerHTML = MAPS[key].map((name) => `<span class="map-chip">${name}</span>`).join("");
+  mapChips.innerHTML = MAPS[key]
+    .map((name, i) => `<span class="map-chip" style="animation-delay:${Math.min(i * 22, 260)}ms">${name}</span>`)
+    .join("");
 }
 renderMaps("bw");
 mapTabs.forEach((t) => {
@@ -126,6 +128,24 @@ mapTabs.forEach((t) => {
     renderMaps(t.dataset.mapgroup);
   });
 });
+
+// Scroll reveal animations
+const revealEls = document.querySelectorAll(".feature, .news, .prompt-stage, .mode-card, .news-item");
+if (revealEls.length && "IntersectionObserver" in window) {
+  revealEls.forEach((el) => el.classList.add("reveal"));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+  );
+  revealEls.forEach((el) => io.observe(el));
+}
 
 // Copy IP buttons
 async function copyIp(badgeEl) {

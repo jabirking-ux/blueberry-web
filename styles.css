@@ -102,6 +102,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .left { display: flex; align-items: center; gap: 28px; }
@@ -621,5 +622,113 @@ h1, h2, h3, h4 {
   .bar { gap: 8px; }
   .left { gap: 12px; min-width: 0; }
   .brand span { white-space: nowrap; }
-  .auth-label { display: none; }
+}
+
+/* Sleek Motion System */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero > * {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero > *:nth-child(1) { animation-delay: 0.03s; }
+.hero > *:nth-child(2) { animation-delay: 0.09s; }
+.hero > *:nth-child(3) { animation-delay: 0.16s; }
+.hero > *:nth-child(4) { animation-delay: 0.23s; }
+.hero > *:nth-child(5) { animation-delay: 0.30s; }
+.hero > *:nth-child(6) { animation-delay: 0.37s; }
+
+.hero-logo {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both, logoFloat 5.5s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+.desktop-nav a {
+  position: relative;
+  transition: color 0.18s ease;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.desktop-nav a:hover::after { transform: scaleX(1); }
+
+.button {
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+.button:active { transform: translateY(0) scale(0.97); }
+.button.primary:hover { box-shadow: 0 8px 22px -6px rgba(20, 116, 255, 0.45); }
+
+.icon-btn {
+  transition: background 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.icon-btn:active { transform: scale(0.94); }
+
+.modal:not(.hidden) .modal-backdrop { animation: backdropIn 0.2s ease both; }
+.modal:not(.hidden) .modal-card { animation: modalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.toast:not(.hidden) { animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.map-chip {
+  animation: chipIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.map-chip:hover { transform: translateY(-2px); }
+
+.dock-item:active { transform: translateY(-2px) scale(0.96); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
