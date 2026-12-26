@@ -251,7 +251,12 @@ function renderUser(user) {
   }
   if (authBtnMedia) {
     if (user.avatar) {
-      authBtnMedia.innerHTML = `<img src="${user.avatar}" alt="${user.name}" class="auth-avatar" />`;
+      authBtnMedia.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = user.avatar;
+      img.alt = user.name || "Avatar";
+      img.className = "auth-avatar";
+      authBtnMedia.appendChild(img);
     } else {
       authBtnMedia.innerHTML = DEFAULT_AUTH_ICON;
     }
@@ -261,7 +266,12 @@ function renderUser(user) {
   profileName.textContent = user.name;
   profileSub.textContent = user.note;
   if (user.avatar) {
-    profileAvatar.innerHTML = `<img src="${user.avatar}" alt="${user.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" />`;
+    profileAvatar.innerHTML = "";
+    const pImg = document.createElement("img");
+    pImg.src = user.avatar;
+    pImg.alt = user.name || "Avatar";
+    pImg.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;";
+    profileAvatar.appendChild(pImg);
   } else {
     profileAvatar.textContent = user.name.charAt(0).toUpperCase();
   }

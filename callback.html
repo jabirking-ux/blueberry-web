@@ -54,9 +54,14 @@
         msg.textContent = params.get("error_description") || "GitHub authorization was not completed.";
         return;
       }
-      if (!code || (expectedState && state !== expectedState)) {
+      if (!code) {
         title.textContent = "Missing authorization code";
         msg.textContent = "Please start sign-in from the Blueberry homepage.";
+        return;
+      }
+      if (!expectedState || state !== expectedState) {
+        title.textContent = "Invalid or expired sign-in state";
+        msg.textContent = "Please start sign-in again from the Blueberry homepage.";
         return;
       }
       sessionStorage.removeItem("gh_oauth_state");

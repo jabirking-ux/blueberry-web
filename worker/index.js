@@ -28,10 +28,25 @@ export default {
     }
 
     try {
-      const { code } = await request.json();
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
+          status: 400,
+          headers: corsHeaders(origin),
+        });
+      }
+      const { code } = body || {};
       if (!code || typeof code !== "string") {
         return new Response(JSON.stringify({ error: "Missing code" }), {
           status: 400,
+          headers: corsHeaders(origin),
+        });
+      }
+      if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+        return new Response(JSON.stringify({ error: "OAuth secrets not configured" }), {
+          status: 500,
           headers: corsHeaders(origin),
         });
       }
@@ -63,7 +78,19 @@ export default {
           "User-Agent": "blueberry-oauth-worker",
         },
       });
+      if (!userRes.ok) {
+        return new Response(JSON.stringify({ error: `GitHub user lookup failed (${userRes.status})` }), {
+          status: 502,
+          headers: corsHeaders(origin),
+        });
+      }
       const user = await userRes.json();
+      if (!user || !user.login) {
+        return new Response(JSON.stringify({ error: "GitHub user profile missing login" }), {
+          status: 502,
+          headers: corsHeaders(origin),
+        });
+      }
       return new Response(
         JSON.stringify({
           login: user.login,
