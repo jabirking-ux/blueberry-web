@@ -112,25 +112,41 @@ dockItems.forEach((btn) => {
   });
 });
 
-// Map chip tabs
+// Header hairline shadow on scroll
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) {
+  const onScroll = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+// Map chip tabs (clean crossfade instead of staggered bounce)
 const mapTabs = document.querySelectorAll(".map-tab");
 const mapChips = document.getElementById("mapChips");
-function renderMaps(key) {
+function renderMaps(key, animate = false) {
   if (!mapChips || !MAPS[key]) return;
-  mapChips.innerHTML = MAPS[key]
-    .map((name, i) => `<span class="map-chip" style="animation-delay:${Math.min(i * 22, 260)}ms">${name}</span>`)
-    .join("");
+  const html = MAPS[key].map((name) => `<span class="map-chip">${name}</span>`).join("");
+  if (!animate) {
+    mapChips.innerHTML = html;
+    return;
+  }
+  mapChips.classList.add("swapping");
+  setTimeout(() => {
+    mapChips.innerHTML = html;
+    mapChips.classList.remove("swapping");
+  }, 110);
 }
 renderMaps("bw");
 mapTabs.forEach((t) => {
   t.addEventListener("click", () => {
+    if (t.classList.contains("current")) return;
     mapTabs.forEach((x) => x.classList.toggle("current", x === t));
-    renderMaps(t.dataset.mapgroup);
+    renderMaps(t.dataset.mapgroup, true);
   });
 });
 
-// Scroll reveal animations
-const revealEls = document.querySelectorAll(".feature, .news, .prompt-stage, .mode-card, .news-item");
+// Quiet section reveal
+const revealEls = document.querySelectorAll(".feature, .news");
 if (revealEls.length && "IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(
@@ -142,7 +158,7 @@ if (revealEls.length && "IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+    { threshold: 0.1 }
   );
   revealEls.forEach((el) => io.observe(el));
 }
