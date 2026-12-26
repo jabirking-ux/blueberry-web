@@ -8,7 +8,7 @@ const MODES = {
     tb: "KitPvP",
     title: "KitPvP & Duel Bots",
     heading: "Classic 1.8 soup KitPvP with real Duel Bots",
-    desc: "34 kits, sword blocking, Arena Wardens & Skeletons, live Top 10 leaderboards, plus Normal, Hard, Hacker, and secret NuLLBot Mineflayer duels.",
+    desc: "34 kits, sword blocking, Arena Wardens & Skeletons, live Top 10 leaderboards, plus Normal, Hard, and Hacker Mineflayer duels.",
     pills: ["34 Kits", "Colosseum Arena", "Live Leaderboards"]
   },
   bedwars: {
