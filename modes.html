@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modes — Blueberry</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .mode-card {
+      background: var(--alternate-background);
+      border-radius: 17px;
+      padding: 26px;
+      box-shadow: 0 0 0 1px var(--separator);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .mode-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(20, 116, 255, 0.35), 0 18px 36px -12px var(--shadow);
+    }
+    .mode-card h2 { font-size: 1.25rem; margin: 10px 0 8px; }
+    .mode-card p { color: var(--secondary-text); font-size: 0.94rem; margin: 0 0 14px; }
+    .mode-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(20, 116, 255, 0.14);
+      color: var(--highlight);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mode-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <div class="left">
+        <a class="brand" href="modes.html">
+          <img class="brand-svg" src="./logo.png" alt="Blueberry" width="26" height="26" />
+          <span>Blueberry</span>
+        </a>
+        <nav class="desktop-nav">
+          <a href="modes.html">Home</a>
+          <a href="modes.html" style="color: var(--text);">Modes</a>
+          <a href="news.html">News</a>
+        </nav>
+      </div>
+      <div class="social">
+        <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 56px; padding-bottom: 96px;">
+    <h1 style="font-family: ui-serif, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 10px;">Gamemodes</h1>
+    <p style="color: var(--secondary-text); margin: 0;">Join <code>lotion-controlling.tun.ply.gg</code> on Minecraft 1.8 &ndash; 26.4. Every mode is free and unlocked.</p>
+
+    <div class="modes-grid">
+      <article class="mode-card">
+        <span class="mode-badge">1.8 PvP</span>
+        <h2>KitPvP &amp; Duel Bots</h2>
+        <p>Classic soup KitPvP with sword blocking, 34 kits, Arena Wardens &amp; Skeletons, live Top 10 Kills/Playtime leaderboards, and Normal, Hard, Hacker, and secret NuLLBot Mineflayer duels.</p>
+        <div class="mode-chips">
+          <span class="map-chip">34 Kits</span>
+          <span class="map-chip">Colosseum Duels</span>
+          <span class="map-chip">Live Leaderboards</span>
+        </div>
+      </article>
+
+      <article class="mode-card">
+        <span class="mode-badge">BedWars</span>
+        <h2>BedWars &amp; Chaos</h2>
+        <p>Fast Hypixel-style BedWars with sculpted floating islands, team base banners, diamond shrine spires, emerald generators, and Chaos mode.</p>
+        <div class="mode-chips">
+          <span class="map-chip">16 Maps</span>
+          <span class="map-chip">Chaos Mode</span>
+          <span class="map-chip">1.8–26.4</span>
+        </div>
+      </article>
+
+      <article class="mode-card">
+        <span class="mode-badge">Lucky BW</span>
+        <h2>Lucky Block BedWars</h2>
+        <p>Dedicated Lucky Block BedWars server with custom texture pack support and 6 separate handcrafted maps.</p>
+        <div class="mode-chips">
+          <span class="map-chip">6 Maps</span>
+          <span class="map-chip">Custom Pack</span>
+          <span class="map-chip">Separate Server</span>
+        </div>
+      </article>
+
+      <article class="mode-card">
+        <span class="mode-badge">SkyWars</span>
+        <h2>Solo SkyWars</h2>
+        <p>Normal &amp; Insane Solo SkyWars with dedicated <code>skywarlobby</code>, 8 kits, 10 cages, Soul Well, kill perks, refills, and Doom Event.</p>
+        <div class="mode-chips">
+          <span class="map-chip">6 Maps</span>
+          <span class="map-chip">10 Cages</span>
+          <span class="map-chip">Soul Well</span>
+        </div>
+      </article>
+
+      <article class="mode-card">
+        <span class="mode-badge">Lucky SW</span>
+        <h2>Lucky Block SkyWars</h2>
+        <p>1:1 Hypixel SkyWars Lucky Blocks with 40+ outcomes including Bridge Egg, Disco Armor, Frog Potion, Meteor TNT Rain, and Void Swap.</p>
+        <div class="mode-chips">
+          <span class="map-chip">6 Maps</span>
+          <span class="map-chip">40+ Outcomes</span>
+          <span class="map-chip">Separate Server</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="./logo.png" alt="" width="22" height="22" />
+          <strong>Blueberry</strong>
+        </div>
+        <p>&copy; 2026 Blueberry Network. Free &amp; open community.</p>
+      </div>
+      <nav class="footer-nav">
+        <div>
+          <h4>Pages</h4>
+          <a href="modes.html">Home</a>
+          <a href="modes.html">Modes</a>
+          <a href="news.html">News</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const t = localStorage.getItem("blueberry_theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themeBtn")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = cur ? (cur === "dark" ? "light" : "dark") : (dark ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("blueberry_theme", next);
+    });
+  </script>
+</body>
+</html>
+
