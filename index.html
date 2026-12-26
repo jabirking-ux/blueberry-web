@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blueberry — A clean, free Minecraft network</title>
+  <meta name="description" content="A free, open Minecraft network for 1.8–26.4. Classic KitPvP, BedWars, SkyWars, and Lucky Blocks with no store or pay-to-win." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Translucent Cutefish-style Header -->
+  <header class="site-header">
+    <div class="container bar">
+      <div class="left">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Blueberry</span>
+        </a>
+        <nav class="desktop-nav">
+          <a href="#modes">Gamemodes</a>
+          <a href="#freedom">Freedom</a>
+          <a href="#rules">Rules</a>
+          <a href="#updates">Updates</a>
+        </nav>
+      </div>
+      <div class="right">
+        <button id="authBtn" class="button button-secondary button-sm">
+          <svg class="icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+            0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+            -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+            .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+            -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27
+            c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15
+            0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+            0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span id="authBtnText">Sign in with GitHub</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="container hero">
+      <a class="latest" href="#updates">
+        <span class="latest-new">New</span>
+        <span class="latest-title">SkyWars &amp; Lucky Block SkyWars now live — 12 custom maps</span>
+      </a>
+      <h1>A clean, effortless Minecraft network</h1>
+      <p class="lead">
+        Built for players who just want to play. Classic 1.8 PvP, Hypixel-style BedWars,
+        SkyWars, and Lucky Blocks — with no store, no prices, and complete freedom.
+      </p>
+      <div class="actions">
+        <button id="copyIpBtn" class="button button-primary">
+          <span id="copyBadge">Copy IP: mc.blueberry.gg</span>
+        </button>
+        <a href="#modes" class="button button-secondary">Explore Gamemodes</a>
+      </div>
+      <p class="release">Minecraft 1.8 – 26.4 • Velocity Proxy • Free &amp; Open Community</p>
+
+      <!-- Showcase Window (Cutefish-style tabbed preview) -->
+      <div class="hero-stage" id="modes">
+        <div class="gallery-tabs" role="tablist" aria-label="Gamemodes">
+          <button class="gallery-tab current" role="tab" aria-selected="true" data-mode="kitpvp">KitPvP</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-mode="bedwars">BedWars</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-mode="luckybw">Lucky BedWars</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-mode="skywars">SkyWars</button>
+          <button class="gallery-tab" role="tab" aria-selected="false" data-mode="luckysw">Lucky SkyWars</button>
+        </div>
+        <div class="window-card">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-title" id="modeWindowTitle">Blueberry • KitPvP &amp; Duel Bots</span>
+          </div>
+          <div class="window-body">
+            <div class="mode-copy">
+              <h2 id="modeHeading">Classic 1.8 soup KitPvP with real Duel Bots</h2>
+              <p id="modeDesc">
+                34 kits, sword blocking, Arena Wardens &amp; Skeletons, plus Normal, Hard,
+                Hacker, and secret NuLLBot Mineflayer duels inside a dedicated Colosseum world.
+              </p>
+              <div class="mode-meta" id="modeMeta">
+                <span class="meta-pill">34 Kits</span>
+                <span class="meta-pill">Dedicated Duels World</span>
+                <span class="meta-pill">1.8–26.4</span>
+              </div>
+            </div>
+            <div class="mode-panel">
+              <div class="panel-row"><span>Server Status</span><strong class="ok">Online</strong></div>
+              <div class="panel-row"><span>Price / Paywalls</span><strong>$0 (None)</strong></div>
+              <div class="panel-row"><span>AntiCheat</span><strong>GrimAC + GhostAC</strong></div>
+              <div class="panel-row"><span>Maps</span><strong id="modeMaps">Custom Arena + Colosseum</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 1: No Store / Freedom -->
+    <section class="container feature" id="freedom">
+      <div class="feature-text">
+        <h2>Zero store. Pure freedom.</h2>
+        <p>
+          Every gamemode, kit, cage, and map selector is unlocked by playing — never behind a
+          checkout screen or paid rank tier.
+        </p>
+        <p>
+          Use your GitHub account to sign in, share map ideas, and help shape the network with
+          the community.
+        </p>
+      </div>
+      <div class="prompt-stage">
+        <div class="prompt-card">
+          <div class="prompt-title">Blueberry Freedom Charter</div>
+          <div class="prompt-row"><span>Paid Ranks</span><span class="badge-off">Removed</span></div>
+          <div class="prompt-row"><span>Crate Keys</span><span class="badge-off">Removed</span></div>
+          <div class="prompt-row"><span>All Gamemodes</span><span class="badge-on">Unlocked</span></div>
+          <div class="prompt-row"><span>GitHub Feedback</span><span class="badge-on">Open</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Reversed Split — Rules -->
+    <section class="container feature feature-reverse" id="rules">
+      <div class="feature-text">
+        <h2>Short, fair community rules.</h2>
+        <p>
+          No endless walls of legal text — just respect other players and keep matches fun.
+        </p>
+        <ul class="clean-list">
+          <li>Play fair in public matches — GrimAC &amp; GhostAC stay active.</li>
+          <li>Keep chat respectful (no spam, slurs, or harassment).</li>
+          <li>No intentional lag machines or exploit abuse.</li>
+          <li>Experiment freely in duels and send map ideas anytime.</li>
+        </ul>
+      </div>
+      <div class="prompt-stage">
+        <div class="prompt-card">
+          <div class="prompt-title">Network Architecture</div>
+          <div class="prompt-row"><span>Proxy</span><strong>Velocity (25565)</strong></div>
+          <div class="prompt-row"><span>Login &amp; Hub</span><strong>Auth + Selector</strong></div>
+          <div class="prompt-row"><span>Join Grace</span><strong>10s Simulation</strong></div>
+          <div class="prompt-row"><span>Total Maps</span><strong>34 Custom Files</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Updates -->
+    <section class="container updates" id="updates">
+      <div class="section-head">
+        <h2>Latest updates</h2>
+        <p>What changed recently across Blueberry.</p>
+      </div>
+      <div class="update-list">
+        <article class="update-item">
+          <span class="update-date">Dec 26, 2026</span>
+          <div>
+            <h3>SkyWars &amp; Lucky Block SkyWars</h3>
+            <p>Added separate SkyWars and Lucky Block SkyWars servers using your dedicated lobby, 12 custom maps, Soul Well, 10 cages, perks, Doom Event, and 40+ Lucky Block outcomes.</p>
+          </div>
+        </article>
+        <article class="update-item">
+          <span class="update-date">Dec 26, 2026</span>
+          <div>
+            <h3>10s Login Grace &amp; Performance Tuning</h3>
+            <p>Added a 10-second GrimAC Simulation grace on join, disabled unused Nether/End worlds, and tuned G1GC and Paper/Spigot scaling settings.</p>
+          </div>
+        </article>
+        <article class="update-item">
+          <span class="update-date">Dec 25, 2026</span>
+          <div>
+            <h3>BedWars Grand Map Upgrade</h3>
+            <p>Enhanced all 16 BedWars maps and 6 Lucky Block BedWars maps with Hypixel-style banners, diamond shrine spires, and deep sculpted islands.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- GitHub Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" id="modalCloseBg"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 id="authTitle">Sign in with GitHub</h3>
+      <p class="modal-desc">
+        Add your GitHub OAuth App <code>CLIENT_ID</code> in <code>app.js</code> for live OAuth on GitHub Pages, or preview the signed-in state locally.
+      </p>
+      <div class="modal-actions">
+        <button id="ghOauthStart" class="button button-primary button-full">Continue with GitHub OAuth</button>
+        <button id="demoSignIn" class="button button-secondary button-full">Preview Local Profile</button>
+      </div>
+      <div id="profileBox" class="profile-box hidden">
+        <div class="profile-avatar" id="profileAvatar">B</div>
+        <div>
+          <div class="profile-name" id="profileName">jabirDx</div>
+          <div class="profile-sub" id="profileSub">Local preview profile</div>
+        </div>
+        <button id="signOutBtn" class="button button-secondary button-sm">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Cutefish-style Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Blueberry Network. Free, open, and ad-free.</p>
+      <div class="footer-links">
+        <a href="#modes">Gamemodes</a>
+        <a href="#freedom">Freedom</a>
+        <a href="#rules">Rules</a>
+        <a href="#updates">Updates</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
