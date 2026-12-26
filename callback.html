@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signed In — Blueberry</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .callback-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .callback-card {
+      width: min(440px, 100%);
+      text-align: center;
+      padding: 40px 32px;
+      border-radius: 17px;
+      background: var(--alternate-background);
+      box-shadow: 0 0 0 1px var(--separator), 0 24px 48px -12px var(--shadow);
+    }
+    .callback-card img { margin: 0 auto 16px; display: block; }
+    .callback-card h1 { font-size: 1.75rem; margin-bottom: 10px; font-family: ui-serif, Georgia, serif; font-weight: 400; }
+    .callback-card p { color: var(--secondary-text); margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <main class="callback-wrap">
+    <div class="callback-card">
+      <img src="logo.png" alt="Blueberry" width="56" height="56" />
+      <h1 id="statusTitle">Successfully signed in</h1>
+      <p id="statusMsg">Your GitHub authorization completed. You can return to Blueberry now.</p>
+      <a href="./" class="button primary">Back to Blueberry</a>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get("error");
+    const code = params.get("code");
+    const title = document.getElementById("statusTitle");
+    const msg = document.getElementById("statusMsg");
+    if (err) {
+      title.textContent = "Sign-in cancelled";
+      msg.textContent = params.get("error_description") || "GitHub authorization was not completed.";
+    } else if (!code) {
+      title.textContent = "Successfully signed in";
+      msg.textContent = "You can return to Blueberry now.";
+    }
+  </script>
+</body>
+</html>
