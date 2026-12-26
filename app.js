@@ -1,7 +1,7 @@
 // Configure your GitHub OAuth App Client ID here for live OAuth redirect.
 const GITHUB_CLIENT_ID = "";
 const REDIRECT_URI = window.location.origin + window.location.pathname;
-const SERVER_IP = "mc.blueberry.gg";
+const SERVER_IP = "lotion-controlling.tun.ply.gg";
 
 const MODES = {
   kitpvp: {
