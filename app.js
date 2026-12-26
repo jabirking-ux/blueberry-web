@@ -146,8 +146,10 @@ document.getElementById("copyIpBtn2")?.addEventListener("click", () => copyIp(do
 
 // GitHub Auth modal
 const authBtn = document.getElementById("authBtn");
+const authBtnMedia = document.getElementById("authBtnMedia");
 const heroAuthBtn = document.getElementById("heroAuthBtn");
 const authBtnText = document.getElementById("authBtnText");
+const DEFAULT_AUTH_ICON = authBtnMedia ? authBtnMedia.innerHTML : "";
 const authModal = document.getElementById("authModal");
 const modalClose = document.getElementById("modalClose");
 const modalCloseBg = document.getElementById("modalCloseBg");
@@ -168,10 +170,28 @@ modalCloseBg?.addEventListener("click", closeModal);
 
 function renderUser(user) {
   if (!user) {
+    authBtn?.classList.remove("signed-in");
+    if (authBtn) {
+      authBtn.title = "Sign in with GitHub";
+      authBtn.setAttribute("aria-label", "Sign in with GitHub");
+    }
+    if (authBtnMedia) authBtnMedia.innerHTML = DEFAULT_AUTH_ICON;
     authBtnText.textContent = "";
     heroAuthBtn.textContent = "Sign in with GitHub";
     profileBox.classList.add("hidden");
     return;
+  }
+  authBtn?.classList.add("signed-in");
+  if (authBtn) {
+    authBtn.title = user.name;
+    authBtn.setAttribute("aria-label", user.name);
+  }
+  if (authBtnMedia) {
+    if (user.avatar) {
+      authBtnMedia.innerHTML = `<img src="${user.avatar}" alt="${user.name}" class="auth-avatar" />`;
+    } else {
+      authBtnMedia.innerHTML = DEFAULT_AUTH_ICON;
+    }
   }
   authBtnText.textContent = user.name;
   heroAuthBtn.textContent = `Signed in: ${user.name}`;

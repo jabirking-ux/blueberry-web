@@ -70,8 +70,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code }),
           });
-          const profile = await res.json();
-          if (profile && profile.login) {
+          const profile = await res.json().catch(() => ({}));
+          if (res.ok && profile && profile.login) {
             localStorage.setItem("blueberry_user", JSON.stringify({
               name: profile.login,
               avatar: profile.avatar_url || "",
@@ -82,7 +82,14 @@
             setTimeout(() => { window.location.href = "./"; }, 1200);
             return;
           }
-        } catch {}
+          title.textContent = "Sign-in failed";
+          msg.textContent = profile.error || `Token exchange failed (HTTP ${res.status}). Please try again.`;
+          return;
+        } catch (e) {
+          title.textContent = "Sign-in failed";
+          msg.textContent = `Could not reach auth server (${e && e.message ? e.message : "network error"}). Please try again.`;
+          return;
+        }
       }
 
       localStorage.setItem("blueberry_user", JSON.stringify({
