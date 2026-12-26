@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blueberry — A beautiful, effortless Minecraft network</title>
-  <link rel="icon" type="image/png" href="logo.png" />
   <meta name="description" content="A clean, free Minecraft network for 1.8–26.4. KitPvP, BedWars, SkyWars, and Lucky Blocks with no store or pay-to-win." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,11 +18,18 @@
         </a>
         <nav class="desktop-nav">
           <a href="#modes">Modes</a>
-          <a href="#freedom">Freedom</a>
+          <a href="#join">Join</a>
+          <a href="#maps">Maps</a>
           <a href="#news">News</a>
         </nav>
       </div>
       <div class="social">
+        <button id="themeBtn" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
         <button id="authBtn" class="icon-btn" title="Sign in with GitHub" aria-label="Sign in with GitHub">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/>
@@ -45,6 +52,7 @@
         <span class="latest-new">New</span>
         <span class="latest-title">SkyWars &amp; Lucky Block SkyWars — 12 custom maps</span>
       </a>
+      <img class="hero-logo" src="logo.png" alt="Blueberry logo" width="84" height="84" />
       <h1>A clean, effortless Minecraft network</h1>
       <p class="lead">
         Made for people who just want to play. Classic 1.8 PvP, Hypixel-style BedWars,
@@ -56,25 +64,28 @@
         </button>
         <button id="heroAuthBtn" class="button secondary">Sign in with GitHub</button>
       </div>
-      <p class="release">lotion-controlling.tun.ply.gg &middot; Minecraft 1.8 &ndash; 26.4 &middot; Free &amp; Open</p>
+      <p class="release">
+        <code>lotion-controlling.tun.ply.gg</code> &middot; Minecraft 1.8 &ndash; 26.4 &middot; Free &amp; Open
+      </p>
 
       <!-- CutefishOS Desktop + Dock Mockup -->
       <div class="hero-screenshot" id="modes">
         <div class="desktop-frame">
           <div class="desktop-topbar">
             <div class="topbar-left">
+              <img src="logo.png" alt="" width="15" height="15" />
               <strong>Blueberry</strong>
               <span id="tbMode">KitPvP</span>
             </div>
             <div class="topbar-right">
               <span>1.8&ndash;26.4</span>
               <span class="tb-dot"></span>
-              <span>Online</span>
+              <span id="tbClock">--:--</span>
             </div>
           </div>
 
           <div class="desktop-stage">
-            <div class="app-window">
+            <div class="app-window" id="appWindow">
               <div class="app-titlebar">
                 <span class="app-title" id="modeWindowTitle">KitPvP &amp; Duel Bots</span>
                 <div class="win-controls"><span></span><span></span><span></span></div>
@@ -88,7 +99,7 @@
                 <div class="app-pills" id="modeMeta">
                   <span>34 Kits</span>
                   <span>Colosseum Arena</span>
-                  <span>$0 Forever</span>
+                  <span>Live Leaderboards</span>
                 </div>
               </div>
             </div>
@@ -97,23 +108,23 @@
           <!-- Translucent CutefishOS-style Bottom Dock -->
           <div class="dock-wrap">
             <div class="dock" role="tablist" aria-label="Blueberry gamemodes">
-              <button class="dock-item current" role="tab" aria-selected="true" data-mode="kitpvp" title="KitPvP">
+              <button class="dock-item current" role="tab" aria-selected="true" data-mode="kitpvp" data-label="KitPvP">
                 <span class="dock-icon di-red">⚔</span>
                 <span class="dock-dot"></span>
               </button>
-              <button class="dock-item" role="tab" aria-selected="false" data-mode="bedwars" title="BedWars">
+              <button class="dock-item" role="tab" aria-selected="false" data-mode="bedwars" data-label="BedWars">
                 <span class="dock-icon di-amber">🛏</span>
                 <span class="dock-dot"></span>
               </button>
-              <button class="dock-item" role="tab" aria-selected="false" data-mode="luckybw" title="Lucky BedWars">
+              <button class="dock-item" role="tab" aria-selected="false" data-mode="luckybw" data-label="Lucky BW">
                 <span class="dock-icon di-orange">✦</span>
                 <span class="dock-dot"></span>
               </button>
-              <button class="dock-item" role="tab" aria-selected="false" data-mode="skywars" title="SkyWars">
+              <button class="dock-item" role="tab" aria-selected="false" data-mode="skywars" data-label="SkyWars">
                 <span class="dock-icon di-green">☁</span>
                 <span class="dock-dot"></span>
               </button>
-              <button class="dock-item" role="tab" aria-selected="false" data-mode="luckysw" title="Lucky SkyWars">
+              <button class="dock-item" role="tab" aria-selected="false" data-mode="luckysw" data-label="Lucky SW">
                 <span class="dock-icon di-purple">◈</span>
                 <span class="dock-dot"></span>
               </button>
@@ -124,45 +135,52 @@
       </div>
     </section>
 
-    <!-- Feature 1 -->
-    <section class="container feature" id="freedom">
+    <!-- Feature 1: How to Join -->
+    <section class="container feature" id="join">
       <div class="feature-text">
-        <h2>Zero store. More freedom.</h2>
+        <h2>Join in ten seconds.</h2>
         <p>
-          Every gamemode, kit, cage, and map selector is open from day one — never locked
-          behind paid ranks, crate keys, or a checkout page.
+          No launcher required. Open Minecraft Java Edition (any version from 1.8.9 through
+          26.4), add the server address, and pick a mode from the Hub compass.
         </p>
+        <div class="inline-actions">
+          <button id="copyIpBtn2" class="button secondary sm">Copy Address</button>
+        </div>
+      </div>
+      <div class="prompt-stage">
+        <div class="prompt">
+          <div class="prompt-head">Quick Connect</div>
+          <div class="prompt-row"><span>1. Address</span><span class="accent mono">lotion-controlling.tun.ply.gg</span></div>
+          <div class="prompt-row"><span>2. Versions</span><span>1.8 &ndash; 26.4</span></div>
+          <div class="prompt-row"><span>3. Price</span><span>Free ($0)</span></div>
+          <div class="prompt-row"><span>4. Auth</span><span>Built-in Login</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Maps Overview -->
+    <section class="container feature feature-reverse" id="maps">
+      <div class="feature-text">
+        <h2>34 custom maps, built to stand out.</h2>
         <p>
-          Connect with GitHub to link your profile, share ideas, and play on your terms.
+          Every BedWars, Lucky Block, and SkyWars arena lives in its own modular source file —
+          with sculpted floating islands, arches, banners, hanging lanterns, and deep undersides.
         </p>
+        <div class="map-tabs" role="tablist">
+          <button class="map-tab current" data-mapgroup="bw">BedWars (16)</button>
+          <button class="map-tab" data-mapgroup="lbbw">Lucky BW (6)</button>
+          <button class="map-tab" data-mapgroup="sw">SkyWars (6)</button>
+          <button class="map-tab" data-mapgroup="lbsw">Lucky SW (6)</button>
+        </div>
+        <div class="map-chips" id="mapChips"></div>
       </div>
       <div class="prompt-stage">
         <div class="prompt">
           <div class="prompt-head">Blueberry Freedom</div>
           <div class="prompt-row"><span>Store &amp; Pricing</span><span class="muted">None</span></div>
-          <div class="prompt-row"><span>All 34 Custom Maps</span><span class="accent">Unlocked</span></div>
-          <div class="prompt-row"><span>10s Login Grace</span><span class="accent">Active</span></div>
-          <div class="prompt-row"><span>GitHub Auth</span><span class="accent">Ready</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature 2 (reversed) -->
-    <section class="container feature feature-reverse">
-      <div class="feature-text">
-        <h2>Fair play, minimal rules.</h2>
-        <p>
-          No endless legal walls. Respect other players, don't abuse exploits in public
-          matches, and enjoy fast cross-version gameplay behind Velocity.
-        </p>
-      </div>
-      <div class="prompt-stage">
-        <div class="prompt">
-          <div class="prompt-head">Network</div>
-          <div class="prompt-row"><span>Proxy</span><span>Velocity</span></div>
-          <div class="prompt-row"><span>Versions</span><span>1.8 &ndash; 26.4</span></div>
+          <div class="prompt-row"><span>All Kits &amp; Cages</span><span class="accent">Unlocked</span></div>
           <div class="prompt-row"><span>AntiCheat</span><span>GrimAC + GhostAC</span></div>
-          <div class="prompt-row"><span>Gamemodes</span><span>5 Servers</span></div>
+          <div class="prompt-row"><span>10s Login Grace</span><span class="accent">Active</span></div>
         </div>
       </div>
     </section>
@@ -174,15 +192,15 @@
         <article class="news-item">
           <time>Dec 26, 2026</time>
           <div>
-            <h3>SkyWars &amp; Lucky Block SkyWars</h3>
-            <p>Added separate SkyWars servers using your skywarlobby, 12 custom maps, Soul Well, 10 cages, perks, Doom Event, and 40+ Lucky Block outcomes.</p>
+            <h3>Live KitPvP Leaderboards &amp; NuLLBot</h3>
+            <p>Replaced static spawn holograms with live Top 10 Kills &amp; Playtime leaderboards from stats.yml, lowered Arena Warden count by 30%, and updated NuLLBot.</p>
           </div>
         </article>
         <article class="news-item">
           <time>Dec 26, 2026</time>
           <div>
-            <h3>Performance &amp; 10s Join Grace</h3>
-            <p>Disabled unused Nether/End worlds, tuned G1GC &amp; Paper scaling configs, and added a 10-second login Simulation grace.</p>
+            <h3>SkyWars &amp; Lucky Block SkyWars</h3>
+            <p>Added separate SkyWars servers using your skywarlobby, 12 custom maps, Soul Well, 10 cages, perks, Doom Event, and 40+ Lucky Block outcomes.</p>
           </div>
         </article>
         <article class="news-item">
@@ -195,6 +213,9 @@
       </div>
     </section>
   </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- GitHub Auth Modal -->
   <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -223,14 +244,18 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Blueberry</strong>
+        <div class="footer-logo-row">
+          <img src="logo.png" alt="" width="22" height="22" />
+          <strong>Blueberry</strong>
+        </div>
         <p>&copy; 2026 Blueberry Network. Free &amp; open community.</p>
       </div>
       <nav class="footer-nav">
         <div>
           <h4>Network</h4>
           <a href="#modes">Modes</a>
-          <a href="#freedom">Freedom</a>
+          <a href="#join">Join</a>
+          <a href="#maps">Maps</a>
           <a href="#news">News</a>
         </div>
         <div>

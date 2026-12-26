@@ -8,8 +8,8 @@ const MODES = {
     tb: "KitPvP",
     title: "KitPvP & Duel Bots",
     heading: "Classic 1.8 soup KitPvP with real Duel Bots",
-    desc: "34 kits, sword blocking, Arena Wardens & Skeletons, plus Normal, Hard, Hacker, and secret NuLLBot Mineflayer duels inside a dedicated Colosseum world.",
-    pills: ["34 Kits", "Colosseum Arena", "$0 Forever"]
+    desc: "34 kits, sword blocking, Arena Wardens & Skeletons, live Top 10 leaderboards, plus Normal, Hard, Hacker, and secret NuLLBot Mineflayer duels.",
+    pills: ["34 Kits", "Colosseum Arena", "Live Leaderboards"]
   },
   bedwars: {
     tb: "BedWars",
@@ -41,8 +41,50 @@ const MODES = {
   }
 };
 
-// CutefishOS Dock switcher
+const MAPS = {
+  bw: ["Acropolis", "Atlantis", "Castle", "Crystal Cave", "Cyberpunk", "Glacier", "Jungle", "Lighthouse",
+       "Mushroom", "Orchestra", "Sakura", "Sandcastle", "Space Station", "Speedway", "Steampunk", "Volcano"],
+  lbbw: ["Candy Carnival", "Emerald Oasis", "Fortune Temple", "Golden Vault", "Prism Citadel", "Rainbow Sky"],
+  sw: ["Shire", "Atuin", "Chronos", "Tribute", "Aegis", "Overfall"],
+  lbsw: ["Rainbow Mesa", "Lucky Shrine", "Starlight Ruins", "Emerald Spire", "Magma Keep", "Cloud Citadel"]
+};
+
+// Live desktop topbar clock
+const tbClock = document.getElementById("tbClock");
+function updateClock() {
+  if (!tbClock) return;
+  const now = new Date();
+  tbClock.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// Theme toggle
+const themeBtn = document.getElementById("themeBtn");
+const savedTheme = localStorage.getItem("blueberry_theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+themeBtn?.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("blueberry_theme", next);
+});
+
+// Toast helper
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+}
+
+// CutefishOS Dock switcher with smooth window transition
 const dockItems = document.querySelectorAll(".dock-item");
+const appWindow = document.getElementById("appWindow");
 const tbMode = document.getElementById("tbMode");
 const modeTitle = document.getElementById("modeWindowTitle");
 const modeHeading = document.getElementById("modeHeading");
@@ -58,26 +100,49 @@ dockItems.forEach((btn) => {
       b.classList.toggle("current", active);
       b.setAttribute("aria-selected", String(active));
     });
-    tbMode.textContent = data.tb;
-    modeTitle.textContent = data.title;
-    modeHeading.textContent = data.heading;
-    modeDesc.textContent = data.desc;
-    modeMeta.innerHTML = data.pills.map((p) => `<span>${p}</span>`).join("");
+    appWindow?.classList.add("switching");
+    setTimeout(() => {
+      tbMode.textContent = data.tb;
+      modeTitle.textContent = data.title;
+      modeHeading.textContent = data.heading;
+      modeDesc.textContent = data.desc;
+      modeMeta.innerHTML = data.pills.map((p) => `<span>${p}</span>`).join("");
+      appWindow?.classList.remove("switching");
+    }, 130);
   });
 });
 
-// Copy IP
-const copyIpBtn = document.getElementById("copyIpBtn");
-const copyBadge = document.getElementById("copyBadge");
-copyIpBtn?.addEventListener("click", async () => {
+// Map chip tabs
+const mapTabs = document.querySelectorAll(".map-tab");
+const mapChips = document.getElementById("mapChips");
+function renderMaps(key) {
+  if (!mapChips || !MAPS[key]) return;
+  mapChips.innerHTML = MAPS[key].map((name) => `<span class="map-chip">${name}</span>`).join("");
+}
+renderMaps("bw");
+mapTabs.forEach((t) => {
+  t.addEventListener("click", () => {
+    mapTabs.forEach((x) => x.classList.toggle("current", x === t));
+    renderMaps(t.dataset.mapgroup);
+  });
+});
+
+// Copy IP buttons
+async function copyIp(badgeEl) {
   try {
     await navigator.clipboard.writeText(SERVER_IP);
-    copyBadge.textContent = "Copied!";
-    setTimeout(() => (copyBadge.textContent = "Copy IP"), 1800);
+    showToast(`Copied ${SERVER_IP}`);
+    if (badgeEl) {
+      const old = badgeEl.textContent;
+      badgeEl.textContent = "Copied!";
+      setTimeout(() => (badgeEl.textContent = old), 1800);
+    }
   } catch {
-    copyBadge.textContent = SERVER_IP;
+    showToast(SERVER_IP);
   }
-});
+}
+document.getElementById("copyIpBtn")?.addEventListener("click", () => copyIp(document.getElementById("copyBadge")));
+document.getElementById("copyIpBtn2")?.addEventListener("click", () => copyIp(document.getElementById("copyIpBtn2")));
 
 // GitHub Auth modal
 const authBtn = document.getElementById("authBtn");
@@ -119,7 +184,7 @@ function renderUser(user) {
 
 ghOauthStart?.addEventListener("click", () => {
   if (!GITHUB_CLIENT_ID) {
-    alert("Set GITHUB_CLIENT_ID in app.js with your GitHub OAuth App ID to enable live OAuth login.");
+    showToast("Add GITHUB_CLIENT_ID in app.js for live OAuth");
     return;
   }
   const state = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
@@ -131,11 +196,13 @@ demoSignIn?.addEventListener("click", () => {
   const user = { name: "jabirDx", note: "Local preview profile (no credentials stored)" };
   localStorage.setItem("blueberry_user", JSON.stringify(user));
   renderUser(user);
+  showToast("Signed in locally as jabirDx");
 });
 
 signOutBtn?.addEventListener("click", () => {
   localStorage.removeItem("blueberry_user");
   renderUser(null);
+  showToast("Signed out");
 });
 
 try {
