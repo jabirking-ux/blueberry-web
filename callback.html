@@ -37,6 +37,9 @@
     </div>
   </main>
   <script>
+    // Paste your deployed Cloudflare Worker URL here (e.g. "https://blueberry-gh-oauth.yourname.workers.dev")
+    const WORKER_URL = "";
+
     const params = new URLSearchParams(window.location.search);
     const err = params.get("error");
     const code = params.get("code");
@@ -44,22 +47,53 @@
     const expectedState = sessionStorage.getItem("gh_oauth_state");
     const title = document.getElementById("statusTitle");
     const msg = document.getElementById("statusMsg");
-    if (err) {
-      title.textContent = "Sign-in cancelled";
-      msg.textContent = params.get("error_description") || "GitHub authorization was not completed.";
-    } else if (code && (!expectedState || state === expectedState)) {
+
+    async function finish() {
+      if (err) {
+        title.textContent = "Sign-in cancelled";
+        msg.textContent = params.get("error_description") || "GitHub authorization was not completed.";
+        return;
+      }
+      if (!code || (expectedState && state !== expectedState)) {
+        title.textContent = "Missing authorization code";
+        msg.textContent = "Please start sign-in from the Blueberry homepage.";
+        return;
+      }
       sessionStorage.removeItem("gh_oauth_state");
+
+      if (WORKER_URL) {
+        title.textContent = "Signing in...";
+        msg.textContent = "Fetching your GitHub profile...";
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code }),
+          });
+          const profile = await res.json();
+          if (profile && profile.login) {
+            localStorage.setItem("blueberry_user", JSON.stringify({
+              name: profile.login,
+              avatar: profile.avatar_url || "",
+              note: "Signed in with GitHub",
+            }));
+            title.textContent = "Successfully signed in";
+            msg.textContent = `Welcome, ${profile.login}! Returning to Blueberry...`;
+            setTimeout(() => { window.location.href = "./"; }, 1200);
+            return;
+          }
+        } catch {}
+      }
+
       localStorage.setItem("blueberry_user", JSON.stringify({
         name: "GitHub User",
-        note: "Authorized via GitHub OAuth"
+        note: "Authorized via GitHub OAuth",
       }));
       title.textContent = "Successfully signed in";
       msg.textContent = "Your GitHub authorization completed. Returning to Blueberry...";
       setTimeout(() => { window.location.href = "./"; }, 1200);
-    } else {
-      title.textContent = "Missing authorization code";
-      msg.textContent = "Please start sign-in from the Blueberry homepage.";
     }
+    finish();
   </script>
 </body>
 </html>

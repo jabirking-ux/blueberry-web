@@ -177,7 +177,11 @@ function renderUser(user) {
   heroAuthBtn.textContent = `Signed in: ${user.name}`;
   profileName.textContent = user.name;
   profileSub.textContent = user.note;
-  profileAvatar.textContent = user.name.charAt(0).toUpperCase();
+  if (user.avatar) {
+    profileAvatar.innerHTML = `<img src="${user.avatar}" alt="${user.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" />`;
+  } else {
+    profileAvatar.textContent = user.name.charAt(0).toUpperCase();
+  }
   profileBox.classList.remove("hidden");
 }
 
