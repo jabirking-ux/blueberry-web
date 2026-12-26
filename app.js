@@ -69,17 +69,25 @@ themeBtn?.addEventListener("click", () => {
   const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("blueberry_theme", next);
+  themeBtn.classList.remove("spin");
+  void themeBtn.offsetWidth;
+  themeBtn.classList.add("spin");
 });
 
-// Toast helper
+// Toast helper (smooth exit)
 const toast = document.getElementById("toast");
 let toastTimer;
+let toastHideTimer;
 function showToast(msg) {
   if (!toast) return;
-  toast.textContent = msg;
-  toast.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+  clearTimeout(toastHideTimer);
+  toast.textContent = msg;
+  toast.classList.remove("hidden", "hiding");
+  toastTimer = setTimeout(() => {
+    toast.classList.add("hiding");
+    toastHideTimer = setTimeout(() => toast.classList.add("hidden"), 190);
+  }, 2100);
 }
 
 // CutefishOS Dock switcher with smooth window transition
@@ -112,12 +120,31 @@ dockItems.forEach((btn) => {
   });
 });
 
-// Header hairline shadow on scroll
+// Header scroll shadow, progress hairline, and subtle desktop frame parallax
 const siteHeader = document.querySelector(".site-header");
-if (siteHeader) {
-  const onScroll = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+const desktopFrame = document.querySelector(".desktop-frame");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (siteHeader || desktopFrame) {
+  let ticking = false;
+  const updateScroll = () => {
+    const y = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", y > 8);
+      siteHeader.style.setProperty("--scroll-progress", String(Math.min(1, y / max)));
+    }
+    if (desktopFrame && !reducedMotion && y < 900) {
+      desktopFrame.style.transform = `translate3d(0, ${(y * 0.045).toFixed(1)}px, 0)`;
+    }
+    ticking = false;
+  };
+  updateScroll();
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }, { passive: true });
 }
 
 // Map chip tabs (clean crossfade instead of staggered bounce)

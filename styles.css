@@ -650,6 +650,114 @@ h1, h2, h3, h4 {
 .site-header.is-scrolled {
   box-shadow: 0 1px 0 var(--separator), 0 6px 20px -16px var(--shadow);
 }
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--highlight);
+  opacity: 0.7;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  transition: transform 0.08s linear;
+  pointer-events: none;
+}
+
+.brand .brand-svg {
+  transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.brand:hover .brand-svg {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+#themeBtn svg {
+  transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+}
+#themeBtn.spin svg {
+  transform: rotate(180deg);
+}
+
+.latest {
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.latest:hover {
+  transform: translateY(-1px);
+}
+
+/* macOS / CutefishOS neighbor dock magnification */
+.dock-item {
+  transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.dock-item:hover {
+  transform: translateY(-8px) scale(1.12);
+}
+.dock-item:has(+ .dock-item:hover),
+.dock-item:hover + .dock-item {
+  transform: translateY(-3px) scale(1.04);
+}
+.dock-dot {
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease, background 0.2s ease;
+}
+.dock-item.current .dock-dot {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.desktop-frame {
+  will-change: transform;
+}
+
+.prompt-row {
+  transition: background 0.16s ease, padding 0.16s cubic-bezier(0.25, 1, 0.5, 1);
+  border-radius: 6px;
+}
+.prompt-row:hover {
+  background: var(--alternate-background);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.map-tab {
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.map-tab:active {
+  transform: scale(0.95);
+}
+
+.news-item {
+  transition: background 0.16s ease, transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.news-item:hover {
+  transform: translateX(4px);
+}
+
+.social a {
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.social a:hover {
+  transform: translateY(-1px);
+}
+.social a:active {
+  transform: scale(0.95);
+}
+
+.modal-close {
+  transition: color 0.15s ease, transform 0.16s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.modal-close:hover {
+  color: var(--text);
+  transform: rotate(90deg);
+}
+
+.toast.hiding {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
 
 .hero {
   animation: viewEnter 0.42s cubic-bezier(0.25, 1, 0.5, 1) both;
