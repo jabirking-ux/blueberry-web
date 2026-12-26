@@ -1,6 +1,6 @@
 // Configure your GitHub OAuth App Client ID here for live OAuth redirect.
 const GITHUB_CLIENT_ID = "Ov23li6wAvLmiSxzA1Nv";
-const REDIRECT_URI = window.location.origin + window.location.pathname.replace(/[^/]*$/, "") + "callback.html";
+const REDIRECT_URI = "https://jabirking-ux.github.io/blueberry-web/callback.html";
 const SERVER_IP = "lotion-controlling.tun.ply.gg";
 
 const MODES = {
